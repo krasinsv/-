@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тест по электротехнике — ЭлектроШкола</title>
+  <meta name="description" content="Проверьте знания по электротехнике: 32 вопроса по всем разделам курса и отдельные тесты по каждому разделу — от электрического поля и цепей до машин, измерений и безопасности. С разбором ответов.">
+  <meta name="theme-color" content="#f5f8fd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M18 5 9 18h6l-1 9 9-13h-6z' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body data-page="quiz">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="profile-gate" id="profileGate" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="profile-card">
+      <span class="eyebrow">Персональный тест</span>
+      <h2 id="profileTitle">Представьтесь</h2>
+      <p class="profile-intro" id="profileIntro">Укажите группу и фамилию с инициалами — результат попытки сохранится для преподавателя.</p>
+      <form id="profileForm" novalidate>
+        <label class="profile-field">
+          <span>Группа</span>
+          <input id="profileGroup" name="group" type="text" autocomplete="organization" maxlength="40" required placeholder="Например, Э-21">
+        </label>
+        <label class="profile-field">
+          <span>Фамилия инициалы</span>
+          <input id="profileName" name="name" type="text" autocomplete="name" maxlength="60" required placeholder="Иванов И.И.">
+        </label>
+        <p class="profile-error" id="profileError" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Начать тест</button>
+        <p class="profile-note">Данные сохраняются в браузере. Итоговую таблицу преподаватель выгружает в Excel на странице «Преподавателю».</p>
+      </form>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="ЭлектроШкола — на главную">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="logo-text">ЭлектроШкола<small>электротехника с нуля</small></span>
+      </a>
+
+      <nav class="nav" id="siteNav" aria-label="Основная навигация">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="lessons.html" data-nav="lessons">Уроки</a>
+        <a href="calculator.html" data-nav="calculator">Калькуляторы</a>
+        <a href="quiz.html" data-nav="quiz">Тест</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="lessons.html">К урокам</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Самопроверка</span>
+        <h1 id="quizTitle">Тест по электротехнике</h1>
+        <p id="quizIntro">32 вопроса по всему курсу, без таймера. После каждого ответа — короткое объяснение. Результат сохраняется в браузере, а при запуске через «Запустить сайт.cmd» — ещё и в файл <code>quiz-results.json</code> в папке сайта.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="quiz-shell">
+          <nav class="quiz-modes" id="quizPicker" aria-label="Выбор теста"></nav>
+
+          <div class="quiz-card">
+            <div id="quizStage">
+              <div class="quiz-top">
+                <span class="q-count" id="qCount">Вопрос 1 из 32</span>
+                <span id="quizLiveScore">Правильно: 0</span>
+              </div>
+              <div class="quiz-track" aria-hidden="true"><i id="quizProgress"></i></div>
+
+              <h2 class="quiz-question" id="quizQuestion">Загрузка вопроса…</h2>
+              <div class="options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+
+              <div class="quiz-explain" id="quizExplain" aria-live="polite"></div>
+
+              <div class="quiz-actions">
+                <button class="btn btn-primary" type="button" id="quizNext" disabled>Следующий вопрос</button>
+              </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+              <div class="score-ring" id="scoreRing" style="--score: 0">
+                <div>
+                  <b id="resultScore">0%</b>
+                  <span id="resultFraction">0 из 32 верных</span>
+                </div>
+              </div>
+              <h2 id="resultTitle">Результат</h2>
+              <p class="result-student" id="resultStudent"></p>
+              <p id="resultText"></p>
+              <p class="save-note" id="saveStatus" role="status"></p>
+
+              <div class="quiz-result-actions">
+                <button class="btn btn-primary" type="button" id="retryBtn">Пройти ещё раз</button>
+                <button class="btn btn-ghost" type="button" id="changeProfileBtn">Сменить ученика</button>
+                <button class="btn btn-ghost" type="button" id="downloadResultBtn" disabled>Скачать результат</button>
+                <a class="btn btn-ghost" href="lessons.html">Вернуться к урокам</a>
+              </div>
+
+              <div class="review" id="review"></div>
+            </div>
+          </div>
+
+          <div class="quick-note" style="margin-top: 1.2rem;">
+            Лучший результат ученика в этом тесте: <b id="bestScore">пока нет</b>. Вопросы и варианты перемешиваются при каждой попытке — можно проходить сколько угодно раз.
+            Чтобы каждая попытка автоматически попадала в <code>quiz-results.json</code>, открывайте сайт через «Запустить сайт.cmd».
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" aria-label="ЭлектроШкола — на главную">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="logo-text">ЭлектроШкола<small>электротехника с нуля</small></span>
+          </a>
+          <p>Учебный проект о том, как работает электричество. Понятные объяснения, расчёты и практические примеры.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Курс</h4>
+          <a href="lessons.html">Все уроки</a>
+          <a href="lessons.html?filter=postoyanny">Постоянный ток</a>
+          <a href="lessons.html?filter=peremenny">Переменный ток</a>
+          <a href="lessons.html?filter=izmereniya">Измерения</a>
+        </div>
+        <div class="footer-col">
+          <h4>Инструменты</h4>
+          <a href="calculator.html?tab=ohm">Закон Ома</a>
+          <a href="calculator.html?tab=divider">Делитель напряжения</a>
+          <a href="calculator.html?tab=wire">Сечение провода</a>
+          <a href="calculator.html?tab=energy">Стоимость энергии</a>
+        </div>
+        <div class="footer-col">
+          <h4>Проверка</h4>
+          <a href="quiz.html">Тест по курсу</a>
+          <a href="lessons.html">Мой прогресс</a>
+          <a href="admin.html">Преподавателю</a>
+          <a href="index.html#about">О проекте</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> ЭлектроШкола. Учебные материалы.</span>
+        <span class="disclaimer">Материалы носят образовательный характер. Работы в действующих электроустановках выполняйте только при отключённом питании и соблюдении правил электробезопасности.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
